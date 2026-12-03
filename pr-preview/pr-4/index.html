@@ -48,7 +48,6 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
         </nav>
       </div>
       </div>
-      <div id="hud" aria-hidden="true" style="position: absolute; left: clamp(16px, 4vw, 56px); top: 18px; font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); pointer-events: none; transition: opacity 0.6s">Drag or use arrow keys to walk</div>
       <a id="cafe-link" href="https://exo.cafe" hidden style="position: absolute; right: clamp(16px, 4vw, 56px); top: 14px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--pink); color: var(--on-accent); font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Enter exo.cafe →</a>
     </div>
     <div style="height: 2px; background: var(--sun)"></div>
@@ -292,9 +291,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
   var link = document.getElementById('cafe-link');
   if (EXO) {
     cv.setAttribute('aria-label', 'A walkable beach boardwalk leading to the exo.cafe sign. Drag, or use the arrow keys once focused, to walk.');
-    document.getElementById('hud').textContent = 'Drag or use arrow keys to walk · follow the neon';
   }
-  var hint = document.getElementById('hud');
   var W = 0, H = 0, dpr = 1, horizonY = 0, f = 1;
   var camZ = 0, lateral = 0, speed = 0, steer = 0, keys = {}, dragging = false, last = null, sign = null, visible = true, rafId = 0, lastT = 0;
 
@@ -484,7 +481,6 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     draw();
     var near = GOAL - camZ < 14;
     link.hidden = !(EXO && near);
-    hint.style.opacity = camZ > 2 ? '0' : '1';
     var moving = fwd || side || Math.abs(speed) > 0.02 || Math.abs(steer) > 0.02;
     rafId = (visible && moving) ? requestAnimationFrame(step) : 0;
   }
