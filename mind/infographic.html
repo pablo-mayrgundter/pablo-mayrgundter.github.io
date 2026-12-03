@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Can a stored landscape make thinking cheaper?</title>
+<meta name="description" content="Can a stored landscape make thinking cheaper? A research program testing whether a learned value landscape, stepped down locally, decides more cheaply than today's neural networks.">
+<meta property="og:title" content="Can a stored landscape make thinking cheaper?">
+<meta property="og:image" content="https://pmy.party/mind/infographic.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E7C6B}a:hover{color:#09584C}
+</style>
+</head>
+<body>
+<div style="width: 1440px; min-height: 6800px; box-sizing: border-box; padding: 96px 80px 88px; background: #F2F4F6; color: #0E1726; font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; line-height: 1.5; display: flex; flex-direction: column; gap: 96px">
+
+<header style="display: flex; flex-direction: column; gap: 28px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">RESEARCH PROGRAM · TELEOLOGICAL GEODESIC · STATUS OCTOBER 2026</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 84px; line-height: 1.02; letter-spacing: -0.02em; max-width: 1180px">Can a stored landscape make thinking cheaper?</h1>
+<p style="margin: 0; font-size: 26px; line-height: 1.45; max-width: 1060px; color: #26324A">We test whether a machine that learns a “landscape” of how good each situation is, and then simply rolls downhill, can decide more cheaply than today’s neural networks.</p>
+</header>
+
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch">
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #4A5568">HUMAN BRAIN</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1">0.1–10 J</div>
+<div style="font-size: 18px; color: #26324A">extra energy to solve one grade-school maths problem, on top of its 25 W baseline</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #4A5568">GPT-4-CLASS MODEL</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1">500–3,000 J</div>
+<div style="font-size: 18px; color: #26324A">for the same problem: about 250 words of reasoning on data-centre GPUs</div>
+</div>
+<div style="background: #0E1726; color: #F2F4F6; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #B9C3D3">THE GAP</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1">≈ 1,000×</div>
+<div style="font-size: 18px; color: #D6DDE8">Rough estimates. Our question: how much of the gap comes from how knowledge is stored and used?</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">01 · THE ALGORITHMS</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Three ways to decide</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-top: 8px solid #0E7C6B; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<svg width="160" height="96" viewBox="0 0 160 96" aria-hidden="true"><ellipse cx="88" cy="54" rx="66" ry="36" fill="none" stroke="#0E7C6B" stroke-opacity="0.22" stroke-width="2"></ellipse><ellipse cx="92" cy="58" rx="44" ry="24" fill="none" stroke="#0E7C6B" stroke-opacity="0.38" stroke-width="2"></ellipse><ellipse cx="96" cy="62" rx="22" ry="12" fill="none" stroke="#0E7C6B" stroke-opacity="0.6" stroke-width="2"></ellipse><circle cx="30" cy="26" r="8" fill="#0E7C6B"></circle><path d="M40 32 Q 64 50 84 58" fill="none" stroke="#0E7C6B" stroke-width="3" stroke-linecap="round"></path><path d="M78 50 L 88 60 L 74 62 Z" fill="#0E7C6B"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #0E7C6B">Stored field</h3>
+<div style="font-size: 19px">Gives every situation a score, like height on a map. To act, it checks each possible next situation and takes the lowest. After a move it recomputes only the part that changed.</div>
+<div style="font-size: 17px; color: #4A5568"><b style="color: #0E1726">Like</b> a hiker reading a contour map and stepping downhill.</div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #E3E7ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; color: #26324A">COST PER DECISION · one small check per option</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-top: 8px solid #B4530A; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<svg width="160" height="96" viewBox="0 0 160 96" aria-hidden="true"><circle cx="20" cy="28" r="7" fill="#B4530A" fill-opacity="0.35"></circle><circle cx="20" cy="48" r="7" fill="#B4530A" fill-opacity="0.35"></circle><circle cx="20" cy="68" r="7" fill="#B4530A" fill-opacity="0.35"></circle><rect x="52" y="30" width="44" height="36" rx="8" fill="none" stroke="#B4530A" stroke-width="2.5"></rect><path d="M30 48 L 50 48" stroke="#B4530A" stroke-width="2.5"></path><path d="M98 48 L 128 48" stroke="#B4530A" stroke-width="3" stroke-linecap="round"></path><path d="M126 40 L 138 48 L 126 56 Z" fill="#B4530A"></path><circle cx="148" cy="48" r="8" fill="#B4530A"></circle></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #B4530A">One-shot policy</h3>
+<div style="font-size: 19px">Maps the current situation straight to an action in a single pass of a small network. It never looks at what comes next.</div>
+<div style="font-size: 17px; color: #4A5568"><b style="color: #0E1726">Like</b> a trained reflex, or an expert’s instinct.</div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #E3E7ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; color: #26324A">COST PER DECISION · one small pass</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-top: 8px solid #5A47B5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<svg width="160" height="96" viewBox="0 0 160 96" aria-hidden="true"><g stroke="#5A47B5" stroke-opacity="0.3" stroke-width="1.5"><path d="M20 20 L20 76 M20 20 L50 76 M20 20 L80 76 M20 20 L110 76 M20 20 L140 76 M50 20 L20 76 M50 20 L50 76 M50 20 L80 76 M50 20 L110 76 M50 20 L140 76 M80 20 L20 76 M80 20 L50 76 M80 20 L80 76 M80 20 L110 76 M80 20 L140 76 M110 20 L20 76 M110 20 L50 76 M110 20 L80 76 M110 20 L110 76 M110 20 L140 76 M140 20 L20 76 M140 20 L50 76 M140 20 L80 76 M140 20 L110 76 M140 20 L140 76"></path></g><g fill="#5A47B5"><circle cx="20" cy="20" r="6"></circle><circle cx="50" cy="20" r="6"></circle><circle cx="80" cy="20" r="6"></circle><circle cx="110" cy="20" r="6"></circle><circle cx="140" cy="20" r="6"></circle><circle cx="20" cy="76" r="6"></circle><circle cx="50" cy="76" r="6"></circle><circle cx="80" cy="76" r="6"></circle><circle cx="110" cy="76" r="6"></circle><circle cx="140" cy="76" r="6"></circle></g></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 700; color: #5A47B5">Transformer</h3>
+<div style="font-size: 19px">Compares every part of its input with every other part (“attention”), and runs the whole network again at every step. The architecture behind today’s large language models.</div>
+<div style="font-size: 17px; color: #4A5568"><b style="color: #0E1726">Like</b> re-reading the whole map before every footstep.</div>
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #E3E7ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; color: #26324A">COST PER DECISION · one large pass</div>
+</div>
+
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">02 · HOW THEY LEARN</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Two ways to learn</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700">With a teacher</h3>
+<div style="font-size: 19px">An exact solver works out the right answer for 100,000 positions, and each model learns to copy it. This shows what a model <i>can</i> represent.</div>
+<div style="font-size: 17px; color: #4A5568">The catch: the teacher is expensive. Labelling cost 25–300× more than training any one model.</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700">From experience</h3>
+<div style="font-size: 19px">Models only learn who won, and pass the credit back through the moves that led there. The field uses a “mismatch” signal: looking forward and looking back at each step should agree.</div>
+<div style="font-size: 17px; color: #4A5568">No animal has a solver, so this is the setting closest to the theory.</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">03 · THE TESTS</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Six tests, from a toy to text</h2>
+<p style="margin: 0; font-size: 20px; color: #26324A; max-width: 1000px">Each test has an exact right answer to score against, and each pass bar was written down before the test ran.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">1 · TOY PHYSICS</div>
+<div style="font-size: 19px">Particles rolling on a doughnut-shaped surface. Can the mismatch signal recover the true geometry?</div>
+<div style="font-size: 16px; color: #4A5568">Checked against exact formulas</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">2 · TRAINING SHORTCUT</div>
+<div style="font-size: 19px">Use the landscape to train neural networks faster: handwritten digits and a small GPT.</div>
+<div style="font-size: 16px; color: #4A5568">Against standard optimizers (Adam, Muon)</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">3 · TIC-TAC-TOE</div>
+<div style="font-size: 19px">All 5,478 positions, so every decision can be checked.</div>
+<div style="font-size: 16px; color: #4A5568">Against perfect play (minimax)</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">4 · A GAME WITH NO CLOCK</div>
+<div style="font-size: 19px">A 600-state chase where positions repeat. Can the learner find time’s direction by itself?</div>
+<div style="font-size: 16px; color: #4A5568">Against exact backward analysis</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">5 · CONNECT-4 AND 5×5</div>
+<div style="font-size: 19px">Boards from 4×4 up to 6×7, with 100,000 labelled positions per game.</div>
+<div style="font-size: 16px; color: #4A5568">Against an exact solver written in C</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">6 · TEXT COMPRESSION</div>
+<div style="font-size: 19px">Predict the next character of Shakespeare (1.1 MB). Better prediction means smaller files.</div>
+<div style="font-size: 16px; color: #4A5568">Against gzip, bzip2, xz and an n-gram model</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">04 · FIGURES OF MERIT</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">What we count, and why</h2>
+<p style="margin: 0; font-size: 20px; color: #26324A; max-width: 1060px">A learner pays at three stages of its life. We count the work at each one, because a model that is cheap to run can be costly to build, and the reverse.</p>
+</div>
+<div style="display: flex; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">STAGE 1 · TEACH</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Solver work to label data</div>
+<div style="font-size: 18px; color: #26324A">Paid once, shared by every model that learns from the teacher.</div>
+</div>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="align-self: center; flex: 0 0 40px"><path d="M8 20 L 28 20" stroke="#4A5568" stroke-width="3" stroke-linecap="round"></path><path d="M24 12 L 34 20 L 24 28 Z" fill="#4A5568"></path></svg>
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">STAGE 2 · TRAIN</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Arithmetic to fit the model</div>
+<div style="font-size: 18px; color: #26324A">Paid once per model, including the search for good settings.</div>
+</div>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="align-self: center; flex: 0 0 40px"><path d="M8 20 L 28 20" stroke="#4A5568" stroke-width="3" stroke-linecap="round"></path><path d="M24 12 L 34 20 L 24 28 Z" fill="#4A5568"></path></svg>
+<div style="flex: 1 1 0; background: #0E1726; color: #F2F4F6; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #B9C3D3">STAGE 3 · DECIDE, MILLIONS OF TIMES</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Operations and bits erased per decision</div>
+<div style="font-size: 18px; color: #D6DDE8">Paid every time it acts. Over a long life, this stage dominates.</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 8px 4px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Why count bits erased?</h3>
+<div style="font-size: 18px; color: #26324A">Physics charges a minimum amount of heat whenever information is thrown away: overwriting a number, a neuron clipping a value to zero, a choice ruling out the other options. This is Landauer’s limit, kT·ln 2 per bit. Counting erased bits gives an energy measure that does not depend on the hardware.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 8px 4px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Why count parallel probes?</h3>
+<div style="font-size: 18px; color: #26324A">Many cheap guesses can run at once over one shared field, like many hikers on one map. A transformer pays for a full pass per guess. One probe on a field cost about 1,300× less than a transformer pass. But probes only fix random mistakes, not consistent ones.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 8px 4px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Why lifetime cost?</h3>
+<div style="font-size: 18px; color: #26324A">Total cost is training plus decisions × cost per decision. On Connect-4 the one-shot policy is a little cheaper per move but costs more to train. It only pays back that extra training after about 460 million moves.</div>
+</div>
+</div>
+<div style="background: #E6ECF2; border-radius: 16px; padding: 28px 32px; font-size: 19px; color: #26324A; max-width: 1280px; box-sizing: border-box"><b style="color: #0E1726">The link to the brain.</b> Most of the brain’s 25 W is spent before any task begins; working on a problem adds under 5%. In our picture, that baseline is the upkeep of the stored landscape, and the small extra is the cost of consulting it.</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">05 · RESULTS SO FAR</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">What we found</h2>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: stretch">
+
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2">Updating only what changed pays off more on bigger boards</h3>
+<div style="font-size: 17px; color: #4A5568">Work to recompute everything ÷ work for a local update, same field, identical moves</div>
+<svg width="440" height="330" viewBox="0 0 440 330" role="img" aria-label="Saving from local updates by board size: 3 by 3, 2.3 times; 4 by 4, 3.2 times; 4 by 5, 4.2 times; 5 by 5, 6.6 times; 5 by 6, 6.5 times; 6 by 7, 9.3 times."><g font-family="IBM Plex Mono, Menlo, monospace" font-size="13" fill="#4A5568"><text x="0" y="22">10×</text><text x="8" y="137">5×</text><text x="20" y="252">0</text></g><path d="M40 18 L 432 18 M40 133 L 432 133" stroke="#E3E7ED" stroke-width="1"></path><path d="M40 225 L 432 225" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="5 5"></path><path d="M40 248 L 432 248" stroke="#8A94A6" stroke-width="1.5"></path><g fill="#0E7C6B"><rect x="52" y="195" width="48" height="53" rx="4"></rect><rect x="116" y="174" width="48" height="74" rx="4"></rect><rect x="180" y="151" width="48" height="97" rx="4"></rect><rect x="244" y="96" width="48" height="152" rx="4"></rect><rect x="308" y="99" width="48" height="149" rx="4"></rect><rect x="372" y="34" width="48" height="214" rx="4"></rect></g><g font-family="IBM Plex Mono, Menlo, monospace" font-size="15" font-weight="600" fill="#0E1726" text-anchor="middle"><text x="76" y="187">2.3×</text><text x="140" y="166">3.2×</text><text x="204" y="143">4.2×</text><text x="268" y="88">6.6×</text><text x="332" y="91">6.5×</text><text x="396" y="26">9.3×</text></g><g font-family="IBM Plex Sans, Arial, sans-serif" font-size="14" fill="#26324A" text-anchor="middle"><text x="76" y="272">3×3</text><text x="140" y="272">4×4</text><text x="204" y="272">4×5</text><text x="268" y="272">5×5</text><text x="332" y="272">5×6</text><text x="396" y="272">6×7</text></g><g font-family="IBM Plex Sans, Arial, sans-serif" font-size="12" fill="#4A5568" text-anchor="middle"><text x="76" y="292">tic-tac-toe</text><text x="140" y="292">Connect-4</text><text x="204" y="292">Connect-4</text><text x="268" y="292">4-in-a-row</text><text x="332" y="292">Connect-4</text><text x="396" y="292">Connect-4</text></g><text x="236" y="322" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" fill="#4A5568" text-anchor="middle">board size</text></svg>
+<div style="font-size: 17px; color: #26324A">Dashed line: 1×, no saving. One move changes one square, so the bigger the board, the larger the share of work a local update skips.</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2">Head to head: who wins what</h3>
+<div style="font-size: 17px; color: #4A5568">Filled cell = best of the three. Lower is better throughout.</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); font-size: 16px; line-height: 1.35; border-top: 1px solid #D9DEE5">
+<div style="padding: 14px 12px 14px 0; font-weight: 600; color: #4A5568; font-size: 14px; font-family: 'IBM Plex Mono', Menlo, monospace">MEASURE</div>
+<div style="padding: 14px 10px; font-weight: 700; color: #0E7C6B">Field</div>
+<div style="padding: 14px 10px; font-weight: 700; color: #B4530A">Policy</div>
+<div style="padding: 14px 10px; font-weight: 700; color: #5A47B5">Transformer</div>
+
+<div style="padding: 14px 12px 14px 0; border-top: 1px solid #E3E7ED"><b>Work per move</b><br><span style="color: #4A5568; font-size: 14px">Connect-4, operations; transformer less accurate</span></div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">3,835</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; background: #B4530A; color: #FFFFFF; font-weight: 600">3,306</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">487,000+</div>
+
+<div style="padding: 14px 12px 14px 0; border-top: 1px solid #E3E7ED"><b>Training work</b><br><span style="color: #4A5568; font-size: 14px">Connect-4, arithmetic operations</span></div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; background: #0E7C6B; color: #FFFFFF; font-weight: 600">9 × 10¹⁰</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">3.3 × 10¹¹</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">1.5 × 10¹³</div>
+
+<div style="padding: 14px 12px 14px 0; border-top: 1px solid #E3E7ED"><b>Errors, with a teacher</b><br><span style="color: #4A5568; font-size: 14px">5×5, share of test positions wrong</span></div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">16.7%</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; background: #B4530A; color: #FFFFFF; font-weight: 600">8.3%</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; color: #4A5568">not tested</div>
+
+<div style="padding: 14px 12px 14px 0; border-top: 1px solid #E3E7ED"><b>Errors, from experience</b><br><span style="color: #4A5568; font-size: 14px">Connect-4, share wrong</span></div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; background: #0E7C6B; color: #FFFFFF; font-weight: 600">21.0%</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">23.9%</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED">21.2%</div>
+
+<div style="padding: 14px 12px 14px 0; border-top: 1px solid #E3E7ED; border-bottom: 1px solid #D9DEE5"><b>Text compression</b><br><span style="color: #4A5568; font-size: 14px">bits per character (n-gram: 2.42)</span></div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; border-bottom: 1px solid #D9DEE5">3.10</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; border-bottom: 1px solid #D9DEE5">2.97</div>
+<div style="padding: 14px 10px; border-top: 1px solid #E3E7ED; border-bottom: 1px solid #D9DEE5; background: #5A47B5; color: #FFFFFF; font-weight: 600">2.49</div>
+</div>
+<div style="font-size: 16px; color: #4A5568">Acting one move ahead from experience alone, no model beats simple rules of thumb by our 25% bar. With lookahead, the field does (next section).</div>
+</div>
+
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">06 · THE NEW APPROACH</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Deliberate, then distil</h2>
+<p style="margin: 0; font-size: 20px; color: #26324A; max-width: 1060px">The one-shot policy only wins after copying an exhaustive solver, and brute force exists only for small games. So we gave the field a different job: learn from experience alone, think a few moves ahead, and teach a fast policy what it finds.</p>
+</div>
+<div style="display: flex; gap: 16px; align-items: stretch">
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #D9DEE5; border-top: 8px solid #0E7C6B; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">STEP 1 · LEARN</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">A field, from game results only</div>
+<div style="font-size: 18px; color: #26324A">No solver, no teacher: just who won.</div>
+</div>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="align-self: center; flex: 0 0 40px"><path d="M8 20 L 28 20" stroke="#4A5568" stroke-width="3" stroke-linecap="round"></path><path d="M24 12 L 34 20 L 24 28 Z" fill="#4A5568"></path></svg>
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #D9DEE5; border-top: 8px solid #0E7C6B; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">STEP 2 · DELIBERATE</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Look 2–4 moves ahead</div>
+<div style="font-size: 18px; color: #26324A">Search the next few moves, scoring the end positions with the field. Only the changed square is recomputed at each step.</div>
+</div>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="align-self: center; flex: 0 0 40px"><path d="M8 20 L 28 20" stroke="#4A5568" stroke-width="3" stroke-linecap="round"></path><path d="M24 12 L 34 20 L 24 28 Z" fill="#4A5568"></path></svg>
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #D9DEE5; border-top: 8px solid #B4530A; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; color: #4A5568">STEP 3 · DISTIL</div>
+<div style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700">Train a fast policy on its choices</div>
+<div style="font-size: 18px; color: #26324A">Deliberate thought becomes habit, as in AlphaZero and in the brain.</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: stretch">
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2">Looking ahead turns experience into competence</h3>
+<div style="font-size: 17px; color: #4A5568">Connect-4: wrong moves out of 5,000 test positions, field learned from game results only</div>
+<svg width="520" height="320" viewBox="0 0 520 320" role="img" aria-label="Connect-4 wrong moves by lookahead depth: 1 move, 1,067; 2 moves, 784; 3 moves, 497; 4 moves, 432. The competence bar is 865 and the best solver-taught policy scores 726."><g font-family="IBM Plex Mono, Menlo, monospace" font-size="13" fill="#4A5568"><text x="0" y="22">1,200</text><text x="16" y="137">600</text><text x="32" y="252">0</text></g><path d="M48 18 L 512 18 M48 133 L 512 133" stroke="#E3E7ED" stroke-width="1"></path><path d="M48 248 L 512 248" stroke="#8A94A6" stroke-width="1.5"></path><g fill="#0E7C6B"><rect x="72" y="44" width="72" height="204" rx="4"></rect><rect x="180" y="98" width="72" height="150" rx="4"></rect><rect x="288" y="153" width="72" height="95" rx="4"></rect><rect x="396" y="165" width="72" height="83" rx="4"></rect></g><path d="M48 82 L 512 82" stroke="#0E1726" stroke-width="1.5" stroke-dasharray="6 5"></path><path d="M48 109 L 512 109" stroke="#B4530A" stroke-width="2" stroke-dasharray="6 5"></path><g font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" text-anchor="end"><text x="512" y="76" fill="#0E1726">competence bar: 865</text><text x="512" y="103" fill="#B4530A">best teacher-taught policy: 726</text></g><g font-family="IBM Plex Mono, Menlo, monospace" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle"><text x="108" y="66">1,067</text><text x="216" y="134">784</text><text x="324" y="175">497</text><text x="432" y="187">432</text></g><g font-family="IBM Plex Sans, Arial, sans-serif" font-size="14" fill="#26324A" text-anchor="middle"><text x="108" y="272">1 move</text><text x="216" y="272">2 moves</text><text x="324" y="272">3 moves</text><text x="432" y="272">4 moves</text></g><text x="270" y="304" font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" fill="#4A5568" text-anchor="middle">lookahead depth (lower is better)</text></svg>
+<div style="font-size: 17px; color: #26324A">5×5 shows the same pattern: 1,500 → 948 → 553 → 404 wrong (bar: 1,308). Without the learned field, the same search gets about 1,700 wrong.</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2">What it costs, and when it pays</h3>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; color: #4A5568">WORK PER MOVE, CONNECT-4</div>
+<div style="font-size: 18px">Looking 3 moves ahead costs about 48,000 operations per move, against about 3,300 for a one-shot policy.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; color: #4A5568">LIFETIME COST</div>
+<div style="font-size: 18px">The teacher-taught policy needed solver labels worth about 2 × 10¹³ instructions. Counting them, the field with lookahead is cheaper overall until about 140 million to 3.4 billion moves have been made.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; color: #4A5568">DISTILLED POLICY</div>
+<div style="font-size: 18px">Trained on the lookahead’s own choices for 10<sup>6</sup> positions, with no solver: 649, 678 and 695 wrong across three seeds, beating the best teacher-taught policy (726) at one-shot cost. Taught by the practiced field, Connect-4 improves to 577. On 5×5 it still falls short (466 against 417, three seeds).</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; color: #4A5568">PRACTICE ROUNDS</div>
+<div style="font-size: 18px">Retraining the field on its own lookahead’s conclusions works: after 3 rounds even one-move play clears the bar on 5×5 at all three seeds (720–877 wrong), and on Connect-4 at two of three (818 / 916 / 851, bar 865).</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 14px; font-weight: 600; color: #4A5568">A BOARD NO SOLVER CAN HANDLE (CONNECT-4, 8×9)</div>
+<div style="font-size: 18px">Rated by matches. The field beats a transformer trained with the same compute, at 1/3,200 of the work per move. But a hand-written evaluator searching just as deep wins about 70–30, at 6.5× less work per move.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">07 · THE STORED FIELD, SO FAR</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Strengths and weaknesses</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; color: #0E7C6B">Strengths</h3>
+<ul style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 19px">
+<li>Local updates save more as problems grow: 2× on a 3×3 board, 9× on 6×7.</li>
+<li>With lookahead it plays tic-tac-toe with zero errors on positions it never saw, the first model to do so.</li>
+<li>The cheapest model to train: 3–4× less than a policy, over 100× less than a transformer.</li>
+<li>Learning from experience alone, it is the most accurate learner. With a 2–4 move lookahead it becomes competent with no teacher, and can teach a fast policy that beats solver-taught ones on Connect-4.</li>
+<li>On board games, tens to hundreds of times less work per move than a transformer, with fewer errors.</li>
+<li>On text with a checkable answer (3-digit addition), it learns from right or wrong alone and gets 99.8% of unseen problems right, with 2.5× less work per answer than the smallest transformer that matches it.</li>
+</ul>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #D9DEE5; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 28px; font-weight: 700; color: #B4530A">Weaknesses</h3>
+<ul style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 19px">
+<li>It checks every option before choosing, and lookahead multiplies that. A reflex taught by a solver is cheaper per move at equal accuracy.</li>
+<li>Its learning signal turns out to be standard value learning.</li>
+<li>Weak on plain text: the smallest transformer beats every field, and looking ahead does not help there, since there is nothing outside the model to search toward.</li>
+<li>Even with lookahead, it cannot find time’s direction without an added decay; and distilling a policy fell short on 5×5 and on 8×9.</li>
+<li>On a board too big for a solver, a simple hand-written evaluator beats it at equal lookahead: the field adds up single squares and misses patterns like four-in-a-row windows.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer style="display: flex; flex-direction: column; gap: 20px; padding-top: 32px; border-top: 2px solid #0E1726">
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">NEXT</div>
+<div style="font-size: 19px">Give the field richer features (pairs or windows of squares) so it can match hand-written evaluators while keeping its cheap local updates, and see whether that makes distillation work on harder boards. Turn operation counts into joules, to compare directly with the brain.</div>
+</div>
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; color: #4A5568">ABOUT THE NUMBERS</div>
+<div style="font-size: 17px; color: #26324A">Two CPU cores. Early results are single runs; lookahead, practice, distillation and the no-solver board were checked across three seeds. Code, pre-registered pass bars and full results are in a private repository for now. <a href="/">pmy.party</a></div>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
