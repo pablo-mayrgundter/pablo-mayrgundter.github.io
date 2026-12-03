@@ -33,4 +33,4 @@ jobs:
           source-dir: ./_site/
           preview-branch: gh-pages
           qr-code: true
-          pages-base-url: https://pmy.party/
+          pages-base-url: pmy.party
