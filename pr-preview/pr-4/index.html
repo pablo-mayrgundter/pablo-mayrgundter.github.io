@@ -13,7 +13,7 @@
 @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #F5EEDD; --panel: #FFFBF2; --line: #8DC3D1; --chip: #A9D5DF; --muted: #3E6B80; --ink: #0B2A3F; --ink-2: #1D4B62; --ink-hi: #041B2B; --dim: #4F7A8C; --on-accent: #FFFBF2; --cyan: #077080; --yellow: #8A5E00; --violet: #7A4FD1; --green: #2A7020; --orange: #A84A10; --red: #B3321C; --coral: #B8442C; --peach: #A9502F; --sun: #FF9E4A; --pink: #B02A8F; --pink-2: #9A2580; } }
 body{margin:0;background:var(--bg)}
 a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
-#cafe-link[hidden]{display:none}
+#cafe-link[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -35,7 +35,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
 
   <header style="position: relative">
     <div id="hero" style="position: relative; height: 480px; overflow: hidden; background: var(--bg)">
-      <canvas id="scene" tabindex="0" role="img" aria-label="A walkable beach boardwalk leading to the exo.cafe sign. Drag, or use the arrow keys once focused, to walk." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none"></canvas>
+      <canvas id="scene" tabindex="0" role="img" aria-label="A walkable beach boardwalk. Drag, or use the arrow keys once focused, to walk." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none"></canvas>
       <div style="position: relative; padding: 88px clamp(16px, 4vw, 56px) 0; pointer-events: none">
       <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
         <div style="font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan)">Sector 00 — projects index</div>
@@ -48,7 +48,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
         </nav>
       </div>
       </div>
-      <div id="hud" aria-hidden="true" style="position: absolute; left: clamp(16px, 4vw, 56px); top: 18px; font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); pointer-events: none; transition: opacity 0.6s">Drag or use arrow keys to walk · follow the neon</div>
+      <div id="hud" aria-hidden="true" style="position: absolute; left: clamp(16px, 4vw, 56px); top: 18px; font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); pointer-events: none; transition: opacity 0.6s">Drag or use arrow keys to walk</div>
       <a id="cafe-link" href="https://exo.cafe" hidden style="position: absolute; right: clamp(16px, 4vw, 56px); top: 14px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--pink); color: var(--on-accent); font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none">Enter exo.cafe →</a>
     </div>
     <div style="height: 2px; background: var(--sun)"></div>
@@ -270,6 +270,18 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
   var SC_DAY   = {ground:'#E9DCB8',grid:'#1A8FAA',hill1:'#7FC4D6',hill2:'#3E9AB3',sun:'#FFE27A',moon:'#FFFBF2',house:'#FFFBF2',palm:'#1F6B52',roof:'#C2379F',door:'#0A9DB4',signText:'#9A2580',signGlow:'#FFFBF2'};
 
   var GOAL = 180;               // z-distance of the exo.cafe sign along the boardwalk
+
+  // Feature flag: the exo.cafe destination is hidden unless enabled.
+  // Turn on with ?exo=1 (remembered in this browser), off with ?exo=0.
+  var EXO = (function () {
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('exo'); } catch (e) {}
+    try {
+      if (q === '1') localStorage.setItem('feature.exo', '1');
+      else if (q === '0') localStorage.removeItem('feature.exo');
+      return q === '1' || (q !== '0' && localStorage.getItem('feature.exo') === '1');
+    } catch (e) { return q === '1'; }
+  })();
   var CELL = 4, CAM_H = 1.6, MAX_STEER = 7;
   var geo = { lat: 40, lon: tzLon() };  // fallback: latitude 40 assumed, longitude from the timezone
   var sun = { alt: 0, H: 0 }, T = 0, skyStops = SKY_NIGHT.slice(), sc = {};
@@ -278,6 +290,10 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
   var cv = document.getElementById('scene');
   var ctx = cv.getContext('2d');
   var link = document.getElementById('cafe-link');
+  if (EXO) {
+    cv.setAttribute('aria-label', 'A walkable beach boardwalk leading to the exo.cafe sign. Drag, or use the arrow keys once focused, to walk.');
+    document.getElementById('hud').textContent = 'Drag or use arrow keys to walk · follow the neon';
+  }
   var hint = document.getElementById('hud');
   var W = 0, H = 0, dpr = 1, horizonY = 0, f = 1;
   var camZ = 0, lateral = 0, speed = 0, steer = 0, keys = {}, dragging = false, last = null, sign = null, visible = true, rafId = 0, lastT = 0;
@@ -452,7 +468,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
       var side = (z / 14) % 2 ? 5 : -5;
       if (z - c.z > -2 && z - c.z < 90) items.push({ z: z, fn: function (zz, X) { return function () { drawPalm(c, X, zz); }; }(z, pathX(z) + side) });
     }
-    if (GOAL - c.z > -2 && GOAL - c.z < 120) items.push({ z: GOAL, fn: function () { drawCafe(c); } });
+    if (EXO && GOAL - c.z > -2 && GOAL - c.z < 120) items.push({ z: GOAL, fn: function () { drawCafe(c); } });
     items.sort(function (a, b) { return b.z - a.z; }).forEach(function (it) { it.fn(); });
     ctx.globalAlpha = 1;
   }
@@ -467,7 +483,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     lateral = Math.max(-MAX_STEER, Math.min(MAX_STEER, lateral + steer * dt));
     draw();
     var near = GOAL - camZ < 14;
-    link.hidden = !near;
+    link.hidden = !(EXO && near);
     hint.style.opacity = camZ > 2 ? '0' : '1';
     var moving = fwd || side || Math.abs(speed) > 0.02 || Math.abs(steer) > 0.02;
     rafId = (visible && moving) ? requestAnimationFrame(step) : 0;
@@ -497,7 +513,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     dragging = false;
     var moved = Math.hypot(e.clientX - last.sx, e.clientY - last.sy);
     var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    if (moved < 5 && sign && x > sign.x && x < sign.x + sign.w && y > sign.y && y < sign.y + sign.h && GOAL - camZ < 14) {
+    if (EXO && moved < 5 && sign && x > sign.x && x < sign.x + sign.w && y > sign.y && y < sign.y + sign.h && GOAL - camZ < 14) {
       link.click();
     }
   });
