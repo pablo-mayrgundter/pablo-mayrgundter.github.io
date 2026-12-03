@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="var(--panel)">
+<meta name="theme-color" content="#0A1438">
 <title>Pablo Mayrgundter</title>
 <meta name="description" content="Pablo Mayrgundter's home in cyberspace: Bldrs, projects and toys.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&amp;family=Michroma&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: dark; --bg: var(--bg); --panel: var(--panel); --line: var(--line); --chip: var(--chip); --muted: var(--muted); --ink: var(--ink); --ink-2: var(--ink-2); --ink-hi: var(--ink-hi); --dim: var(--dim); --on-accent: var(--bg); --cyan: var(--cyan); --yellow: var(--yellow); --violet: var(--violet); --green: var(--green); --orange: var(--orange); --red: var(--red); --coral: var(--coral); --peach: var(--peach); --sun: var(--sun); --pink: var(--pink); --pink-2: var(--pink-2); }
-@media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #F5EEDD; --panel: #FFFBF2; --line: #8DC3D1; --chip: #A9D5DF; --muted: #3E6B80; --ink: #0B2A3F; --ink-2: #1D4B62; --ink-hi: #041B2B; --dim: #5E8799; --on-accent: #06222E; --cyan: #0A9DB4; --yellow: #C98A00; --violet: #7A4FD1; --green: #3BA02A; --orange: #E0671C; --red: #E0432A; --coral: #EE6447; --peach: #F4936F; --sun: #FF9E4A; --pink: #C2379F; --pink-2: #B02A8F; } }
+:root { color-scheme: dark; --bg: #050A1F; --panel: #0A1438; --line: #1F5C8C; --chip: #24346A; --muted: #8FA6D6; --ink: #E8F6FF; --ink-2: #CFE2FF; --ink-hi: #FFFFFF; --dim: #5B6FA6; --on-accent: #050A1F; --cyan: #6BEAF2; --yellow: #F5C842; --violet: #B99BF5; --green: #84F55C; --orange: #FF8A3D; --red: #FF5A3C; --coral: #FF7A5C; --peach: #FF9A80; --sun: #FFB36B; --pink: #E35BDE; --pink-2: #EE8BEA; }
+@media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #F5EEDD; --panel: #FFFBF2; --line: #8DC3D1; --chip: #A9D5DF; --muted: #3E6B80; --ink: #0B2A3F; --ink-2: #1D4B62; --ink-hi: #041B2B; --dim: #4F7A8C; --on-accent: #FFFBF2; --cyan: #077080; --yellow: #8A5E00; --violet: #7A4FD1; --green: #2A7020; --orange: #A84A10; --red: #B3321C; --coral: #B8442C; --peach: #A9502F; --sun: #FF9E4A; --pink: #B02A8F; --pink-2: #9A2580; } }
 body{margin:0;background:var(--bg)}
 a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
 #cafe-link[hidden]{display:none}
@@ -262,12 +262,12 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
   var RAD = Math.PI / 180;
   // Page tokens: night (first) and day/beach (second).
   var NIGHT = {bg:'#050A1F',panel:'#0A1438',line:'#1F5C8C',chip:'#24346A',muted:'#8FA6D6',ink:'#E8F6FF','ink-2':'#CFE2FF','ink-hi':'#FFFFFF',dim:'#5B6FA6','on-accent':'#050A1F',cyan:'#6BEAF2',yellow:'#F5C842',violet:'#B99BF5',green:'#84F55C',orange:'#FF8A3D',red:'#FF5A3C',coral:'#FF7A5C',peach:'#FF9A80',sun:'#FFB36B',pink:'#E35BDE','pink-2':'#EE8BEA'};
-  var DAY = {bg:'#F5EEDD',panel:'#FFFBF2',line:'#8DC3D1',chip:'#A9D5DF',muted:'#3E6B80',ink:'#0B2A3F','ink-2':'#1D4B62','ink-hi':'#041B2B',dim:'#5E8799','on-accent':'#06222E',cyan:'#0A9DB4',yellow:'#C98A00',violet:'#7A4FD1',green:'#3BA02A',orange:'#E0671C',red:'#E0432A',coral:'#EE6447',peach:'#F4936F',sun:'#FF9E4A',pink:'#C2379F','pink-2':'#B02A8F'};
+  var DAY = {bg:'#F5EEDD',panel:'#FFFBF2',line:'#8DC3D1',chip:'#A9D5DF',muted:'#3E6B80',ink:'#0B2A3F','ink-2':'#1D4B62','ink-hi':'#041B2B',dim:'#4F7A8C','on-accent':'#FFFBF2',cyan:'#077080',yellow:'#8A5E00',violet:'#7A4FD1',green:'#2A7020',orange:'#A84A10',red:'#B3321C',coral:'#B8442C',peach:'#A9502F',sun:'#FF9E4A',pink:'#B02A8F','pink-2':'#9A2580'};
   // Scene colours. Sky stops run from zenith (0) to horizon (1).
   var SKY_NIGHT = ['#050A1F','#0B1446','#2E1B66','#8E2F86','#F07A3E'];
   var SKY_DAY   = ['#7CCFEF','#B5E8F7','#E6F7F5','#FFE9C2','#FFC79A'];
-  var SC_NIGHT = {ground:'#050A1F',grid:'#1F5C8C',hill1:'#2A1752',hill2:'#170D3A',sun:'#FFF1B0',moon:'#E8F6FF',house:'#0A1438',palm:'#1B4D5C'};
-  var SC_DAY   = {ground:'#E9DCB8',grid:'#1A8FAA',hill1:'#7FC4D6',hill2:'#3E9AB3',sun:'#FFE27A',moon:'#FFFBF2',house:'#FFFBF2',palm:'#1F6B52'};
+  var SC_NIGHT = {ground:'#050A1F',grid:'#1F5C8C',hill1:'#2A1752',hill2:'#170D3A',sun:'#FFF1B0',moon:'#E8F6FF',house:'#0A1438',palm:'#1B4D5C',roof:'#E35BDE',door:'#6BEAF2',signText:'#FFFFFF',signGlow:'#E35BDE'};
+  var SC_DAY   = {ground:'#E9DCB8',grid:'#1A8FAA',hill1:'#7FC4D6',hill2:'#3E9AB3',sun:'#FFE27A',moon:'#FFFBF2',house:'#FFFBF2',palm:'#1F6B52',roof:'#C2379F',door:'#0A9DB4',signText:'#9A2580',signGlow:'#FFFBF2'};
 
   var GOAL = 180;               // z-distance of the exo.cafe sign along the boardwalk
   var CELL = 4, CAM_H = 1.6, MAX_STEER = 7;
@@ -321,6 +321,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     if (meta) meta.setAttribute('content', mix(NIGHT.panel, DAY.panel, T));
     skyStops = SKY_NIGHT.map(function (c, i) { return mix(c, SKY_DAY[i], T); });
     for (var s in SC_NIGHT) sc[s] = mix(SC_NIGHT[s], SC_DAY[s], T);
+    kick();
   }
 
   // Location: precise only if the visitor already granted it (no prompt); otherwise the timezone estimate.
@@ -422,17 +423,17 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     if (corners.some(function (p) { return !p; })) return;
     poly(corners, sc.house);
     var roof = [[X - w - 0.5, hgt], [X + w + 0.5, hgt], [X, hgt + 1.8]].map(function (p) { return P(c, p[0], p[1], Z); });
-    poly(roof, '#E35BDE');
+    poly(roof, sc.roof);
     var door = [[X - 0.7, 0], [X + 0.7, 0], [X + 0.7, 2.1], [X - 0.7, 2.1]].map(function (p) { return P(c, p[0], p[1], Z); });
-    poly(door, '#6BEAF2');
+    poly(door, sc.door);
     var s = P(c, X, hgt + 2.6, Z);
     if (!s) return;
     var px = Math.max(10, s.s * 1.25);
     ctx.save();
     ctx.font = 'bold ' + px + 'px "Share Tech Mono", ui-monospace, monospace';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.shadowColor = '#E35BDE'; ctx.shadowBlur = px * 0.9;
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText('EXO.CAFE', s.x, s.y);
+    ctx.shadowColor = sc.signGlow; ctx.shadowBlur = px * 0.9;
+    ctx.fillStyle = sc.signText; ctx.fillText('EXO.CAFE', s.x, s.y);
     ctx.restore();
     var tw = ctx.measureText('EXO.CAFE').width;
     sign = { x: s.x - tw / 2 - 8, y: s.y - px, w: tw + 16, h: px * 2 };
@@ -468,13 +469,15 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     var near = GOAL - camZ < 14;
     link.hidden = !near;
     hint.style.opacity = camZ > 2 ? '0' : '1';
-    rafId = (visible) ? requestAnimationFrame(step) : 0;
+    var moving = fwd || side || Math.abs(speed) > 0.02 || Math.abs(steer) > 0.02;
+    rafId = (visible && moving) ? requestAnimationFrame(step) : 0;
   }
   function kick() { if (!rafId && visible) { lastT = 0; rafId = requestAnimationFrame(step); } }
 
   cv.addEventListener('keydown', function (e) {
     keys[e.key] = true;
     if (/^Arrow/.test(e.key)) e.preventDefault();
+    kick();
   });
   cv.addEventListener('keyup', function (e) { keys[e.key] = false; });
   cv.addEventListener('blur', function () { keys = {}; });
@@ -488,6 +491,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
     lateral = Math.max(-MAX_STEER, Math.min(MAX_STEER, lateral - dx * 0.05));
     camZ = Math.max(0, Math.min(GOAL - 10, camZ - dy * 0.12));
     last = { x: e.clientX, y: e.clientY, sx: last.sx, sy: last.sy };
+    kick();
   });
   cv.addEventListener('pointerup', function (e) {
     dragging = false;
@@ -501,7 +505,7 @@ a{color:var(--cyan)}a:hover{color:var(--ink-hi)}
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }).observe(hero);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); }).observe(hero);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); kick(); }).observe(hero);
   resize();
   updateTheme();
   setInterval(updateTheme, 30000);
